@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEMOIR Console</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: ops console — header bar, summary strip, node grid + forecast, agent + thermal, memory + timeline */
+:root{
+  --bg:#EEF2F3; --surface:#FFFFFF; --sunken:#F5F8F9; --line:#D6DEE2; --fg:#13202A; --muted:#566570;
+  --accent:#0E7472; --accent-soft:#DDF0EE; --brand:#8A1C1C;
+  --ok:#1E8449; --ok-soft:#DDF2E5; --warn:#A8670E; --warn-soft:#FBEFD9; --crit:#B83227; --crit-soft:#FBE3E0;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#152027; --sunken:#111A20; --line:#26353E; --fg:#E3EAEE; --muted:#93A4AF;
+  --accent:#43B9B2; --accent-soft:#12322F; --brand:#D9625D;
+  --ok:#4CC27E; --ok-soft:#123222; --warn:#E3AA4E; --warn-soft:#33270F; --crit:#F06A5D; --crit-soft:#3A1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#152027; --sunken:#111A20; --line:#26353E; --fg:#E3EAEE; --muted:#93A4AF;
+  --accent:#43B9B2; --accent-soft:#12322F; --brand:#D9625D;
+  --ok:#4CC27E; --ok-soft:#123222; --warn:#E3AA4E; --warn-soft:#33270F; --crit:#F06A5D; --crit-soft:#3A1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45}
+.wrap{max-width:1360px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:38px;height:38px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--mono);font-size:15px;flex:none}
+.brand h1{margin:0;font-size:20px;letter-spacing:.2px}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 12px;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.danger{border-color:var(--crit);color:var(--crit)}
+.clock{font-family:var(--mono);font-size:13px;padding:7px 10px;border-radius:8px;background:var(--sunken);border:1px solid var(--line)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:0 4px}
+.sw input{accent-color:var(--accent);width:16px;height:16px}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.pb{padding:12px 14px}
+.hint{font-size:12px;color:var(--muted)}
+
+/* summary */
+.sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.tile .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tile .v{font-family:var(--mono);font-size:22px;font-weight:600;margin-top:2px;white-space:nowrap}
+.tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+.cap{height:6px;border-radius:3px;background:var(--sunken);overflow:hidden;margin-top:7px;border:1px solid var(--line)}
+.cap i{display:block;height:100%;background:var(--accent)}
+
+/* scenarios */
+.scen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scen .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-right:4px}
+.scen button{border:1px dashed var(--line);background:var(--sunken);border-radius:8px;padding:7px 11px;font-size:13px}
+.scen button:hover{border-style:solid;border-color:var(--crit);color:var(--crit)}
+
+.g2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px}
+.g2b{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+
+/* nodes */
+.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.node{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--sunken);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:7px;position:relative;min-width:0}
+.node:hover{border-color:var(--accent)}
+.node.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.node .hd{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.node .id{font-family:var(--mono);font-weight:600;font-size:13.5px}
+.node .role{font-size:11.5px;color:var(--muted)}
+.pill{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-crit{background:var(--crit-soft);color:var(--crit)}
+.p-mut{background:var(--line);color:var(--muted)}.p-acc{background:var(--accent-soft);color:var(--accent)}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 50px;align-items:center;gap:6px;font-size:11.5px}
+.bar .t{height:7px;border-radius:4px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ok)}
+.bar .t i.w{background:var(--warn)}.bar .t i.c{background:var(--crit)}
+.bar .n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.node .ft{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;border-top:1px solid var(--line);padding-top:6px;flex-wrap:wrap}
+.node.off .bar,.node.off .ft{opacity:.35}
+.node .ov{position:absolute;inset:auto 10px 34px 10px;text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+
+/* forecast */
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:none;border-radius:6px;padding:3px 9px;font-size:12px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chart{width:100%;height:auto;display:block}
+.fc-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.fc-read div{background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.fc-read .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fc-read .v{font-family:var(--mono);font-size:15px;font-weight:600}
+
+/* alert / plan */
+.alert{border-radius:9px;padding:10px 12px;border:1px solid var(--line);margin-top:10px}
+.alert.warn{background:var(--warn-soft);border-color:var(--warn)}
+.alert.crit{background:var(--crit-soft);border-color:var(--crit)}
+.alert.ok{background:var(--ok-soft);border-color:var(--ok)}
+.alert h3{margin:0 0 4px;font-size:13.5px}
+.alert p{margin:0 0 6px;font-size:12.5px}
+.plan{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.plan button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:7px 9px;font-size:12.5px}
+.plan button:hover{border-color:var(--accent)}
+.plan button[disabled]{opacity:.55;cursor:default}
+.plan .eff{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+
+/* agent */
+.inc-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.inc-h h3{margin:0;font-size:15px}
+.inc-h .meta{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.steps{display:flex;gap:4px;margin:10px 0;flex-wrap:wrap}
+.steps span{font-size:11.5px;padding:3px 8px;border-radius:5px;background:var(--sunken);border:1px solid var(--line);color:var(--muted)}
+.steps span.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.steps span.now{background:var(--accent);border-color:var(--accent);color:#fff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp>div{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--sunken);min-width:0}
+.cmp>div.mem{border-color:var(--accent);background:var(--accent-soft)}
+.cmp h4{margin:0 0 6px;font-size:12.5px}
+.cmp .row{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0}
+.cmp .row b{font-family:var(--mono)}
+.cmp ul{margin:6px 0 0;padding-left:16px;font-size:12px;color:var(--muted)}
+.recall{margin-top:10px}
+.rc{display:grid;grid-template-columns:72px minmax(0,1fr) 90px 40px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.rc:last-child{border-bottom:0}
+.rc .sb{height:6px;border-radius:3px;background:var(--sunken);overflow:hidden;border:1px solid var(--line)}
+.rc .sb i{display:block;height:100%;background:var(--accent)}
+.dx{margin-top:10px;background:var(--sunken);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}
+.dx .r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:2px 0}
+.dx .r span:first-child{color:var(--muted)}
+.gate{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:13px}
+
+/* thermal */
+.th{display:grid;grid-template-columns:62px minmax(0,1fr) 52px 86px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.th:last-child{border-bottom:0}
+.th svg{width:100%;height:26px;display:block}
+
+/* memory + timeline */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:620px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.id{font-family:var(--mono);white-space:nowrap}
+tr.new td{background:var(--accent-soft)}
+.log{max-height:330px;overflow:auto;display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:54px 10px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.ev .tm{font-family:var(--mono);color:var(--muted)}
+.ev .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--muted)}
+.ev.ok .dot{background:var(--ok)}.ev.warn .dot{background:var(--warn)}.ev.crit .dot{background:var(--crit)}.ev.acc .dot{background:var(--accent)}
+.foot{font-size:12px;color:var(--muted);text-align:center}
+
+@media (max-width:1100px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.g2,.g2b{grid-template-columns:1fr}}
+@media (max-width:720px){.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:1fr}.fc-read{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.sum{grid-template-columns:1fr 1fr}.nodes{grid-template-columns:1fr}.rc{grid-template-columns:64px minmax(0,1fr) 40px}.rc .sb{display:none}.th{grid-template-columns:58px minmax(0,1fr) 46px}.th .pill{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">M</div>
+      <div><h1>MEMOIR Console</h1><p>Predict · Failover · Diagnose · Remember — cluster <span class="mono">kl-cloud02-demo</span></p></div>
+    </div>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Infrastructure setup">
+        <button id="m-backup" data-act="mode" data-v="backup" aria-pressed="true">Has spare node</button>
+        <button id="m-nobackup" data-act="mode" data-v="nobackup" aria-pressed="false">No spare node</button>
+      </div>
+      <label class="sw"><input type="checkbox" id="auto" checked> Auto-failover</label>
+      <span class="clock" id="clock">T+000 min</span>
+      <button class="btn" id="pause" data-act="pause">Pause</button>
+      <button class="btn" data-act="reset">Reset</button>
+    </div>
+  </header>
+
+  <section class="sum" id="sum"></section>
+
+  <section class="panel"><div class="pb scen">
+    <span class="lab">Inject failure</span>
+    <button data-act="inject" data-v="memleak">Memory leak · node-3</button>
+    <button data-act="inject" data-v="overheat">GPU overheating · node-4</button>
+    <button data-act="inject" data-v="diskfill">Disk filling · node-2</button>
+    <button data-act="inject" data-v="spike">Traffic spike · app tier</button>
+    <button data-act="inject" data-v="nodefail">Node crash · node-5</button>
+  </div></section>
+
+  <div class="g2">
+    <section class="panel">
+      <div class="ph"><h2>Nodes · capacity used vs left</h2><span class="hint">Click a node to see its forecast</span></div>
+      <div class="pb"><div class="nodes" id="nodes"></div></div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2 id="fc-title">Forecast</h2><div class="tabs" id="tabs"></div></div>
+      <div class="pb">
+        <svg class="chart" id="chart" viewBox="0 0 560 230" role="img" aria-label="Metric history and forecast"></svg>
+        <div class="fc-read" id="fcread"></div>
+        <div id="alertbox"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="g2b">
+    <section class="panel">
+      <div class="ph"><h2>Incident agent · with vs without memory</h2><span class="pill p-acc" id="incstate">Idle</span></div>
+      <div class="pb" id="agent"></div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Hardware thermals</h2><span class="hint">Limit 90 °C · throttling from 85 °C</span></div>
+      <div class="pb" id="thermal"></div>
+    </section>
+  </div>
+
+  <div class="g2b">
+    <section class="panel">
+      <div class="ph"><h2>Incident memory store</h2><span class="hint">Verified fixes only · sample records + live</span></div>
+      <div class="pb tw" id="memory"></div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Event timeline</h2><span class="hint">Newest first</span></div>
+      <div class="pb log" id="log"></div>
+    </section>
+  </div>
+
+  <p class="foot">Prototype on simulated telemetry (1 tick = 1 simulated minute). Full build reads Prometheus + node_exporter + NVIDIA DCGM, forecasts with Prophet/XGBoost, acts through StackStorm, and stores memory in PostgreSQL + pgvector. With/without-memory figures in this demo are illustrative; real numbers come from the 60-run experiment.</p>
+</div>
+
+<script>
+(function(){
+const LIM={cpu:95,mem:92,disk:90,temp:90};
+const LBL={cpu:'CPU',mem:'Memory',disk:'Disk',temp:'Temp'};
+const KEYS=['cpu','mem','disk','temp'];
+const $=id=>document.getElementById(id);
+let S,timer=null,paused=false;
+
+const PLAY={
+ memleak:{title:'Memory leak on checkout-svc',nodes:['node-3'],metric:'mem',type:'Memory leak',
+   signals:'Memory on node-3 rising ~1%/min since deploy v2.4.1; GC pauses up; no traffic increase',
+   root:'checkout-svc v2.4.1 leaks memory (cache never evicted)',fix:'Roll back checkout-svc to v2.4.0, restart pods one at a time',
+   recall:[['INC-0412','Memory leak after deploy, rollback fixed it',0.92,'verified'],['INC-0433','Raised memory limit only, leak came back in 2 h',0.81,'failed · avoid'],['INC-0301','Traffic spike filled memory',0.44,'verified']],
+   nomem:{steps:7,mins:12,hyp:['Traffic spike?','Noisy neighbour pod?','Node kernel issue?','Recent deploy?']},withmem:{steps:3,mins:3}},
+ overheat:{title:'GPU node thermal throttling',nodes:['node-4'],metric:'temp',type:'Hardware thermal',
+   signals:'node-4 GPU temp climbing, clocks dropping, inference p95 latency up 40%; app logs show no errors',
+   root:'Fan speed on node-4 degraded; GPU throttling makes inference look slow',fix:'Move GPU jobs off node-4, cap GPU power limit, open hardware ticket for fan',
+   recall:[['INC-0388','GPU fan degraded, throttling, moved jobs + ticket',0.89,'verified'],['INC-0301','Latency from traffic spike',0.51,'verified'],['INC-0412','Slow pods from memory leak',0.32,'verified']],
+   nomem:{steps:8,mins:16,hyp:['Model bug?','Traffic spike?','Bad deploy?','Network latency?']},withmem:{steps:3,mins:4}},
+ diskfill:{title:'Disk pressure on app node',nodes:['node-2'],metric:'disk',type:'DiskPressure',
+   signals:'/var/log on node-2 growing ~0.8%/min; logrotate last ran 3 days ago',
+   root:'Log rotation stopped after config change; app logs filling the disk',fix:'Rotate and compress logs, restore logrotate config, set disk alert at 80%',
+   recall:[['INC-0275','Log rotation stopped, disk filled, fixed config',0.94,'verified'],['INC-0352','Image cache filled disk, pruned images',0.63,'verified'],['INC-0412','Memory leak',0.21,'verified']],
+   nomem:{steps:6,mins:10,hyp:['Database growth?','Image cache?','Temp files?','Log growth?']},withmem:{steps:2,mins:2}},
+ spike:{title:'Traffic spike on app tier',nodes:['node-1','node-2','node-3'],metric:'cpu',type:'Traffic spike',
+   signals:'Requests 2.6x normal on api-gateway; HPA at max replicas; CPU rising on nodes 1–3',
+   root:'Campaign traffic; HPA max replicas too low for peak',fix:'Raise HPA max replicas, pause batch jobs during peak',
+   recall:[['INC-0301','HPA at max during sale, raised limit + paused batch',0.9,'verified'],['INC-0233','Bot traffic, rate-limited at gateway',0.58,'verified'],['INC-0412','Memory leak',0.27,'verified']],
+   nomem:{steps:6,mins:9,hyp:['DDoS?','Inefficient code?','Bad deploy?','Scaling limit?']},withmem:{steps:3,mins:3}},
+ nodefail:{title:'Node crash · node-5 not ready',nodes:['node-5'],metric:'cpu',type:'Node failure',
+   signals:'node-5 heartbeat lost; kubelet NotReady; 9 pods need new homes',
+   root:'node-5 lost power on its PSU; workloads must move',fix:'Reschedule pods to nodes with headroom, keep node-5 cordoned until hardware check',
+   recall:[['INC-0217','PSU failure, pods rescheduled, node replaced',0.88,'verified'],['INC-0388','GPU fan failure',0.46,'verified'],['INC-0275','Disk pressure',0.22,'verified']],
+   nomem:{steps:5,mins:8,hyp:['Network partition?','Kubelet crash?','Power issue?']},withmem:{steps:2,mins:2}}
+};
+
+const SEED=[
+ ['INC-0419','CrashLoopBackOff','Missing env var after ConfigMap change','Rolled back ConfigMap','verified','5 min'],
+ ['INC-0433','Memory leak','Leak in checkout-svc','Raised memory limit only','failed · avoid','recurred'],
+ ['INC-0412','Memory leak','Leak after deploy v2.3.7','Rolled back deployment','verified','7 min'],
+ ['INC-0388','Hardware thermal','GPU fan degraded on GPU node','Moved jobs, power cap, hardware ticket','verified','26 min'],
+ ['INC-0301','Traffic spike','HPA at max replicas','Raised HPA max, paused batch','verified','9 min'],
+ ['INC-0275','DiskPressure','Log rotation stopped','Rotated logs, fixed logrotate','verified','14 min']
+];
+
+function mk(id,role,cap,base,gpu){return{id,role,cap,base:{...base},v:{...base},drift:{cpu:0,mem:0,disk:0,temp:0},hist:{cpu:[],mem:[],disk:[],temp:[]},state:'ok',gpu:!!gpu,warned:{}}}
+function init(mode){
+ const n=[
+  mk('node-1','control + api',{cpu:16,mem:64,disk:500},{cpu:44,mem:50,disk:38,temp:54}),
+  mk('node-2','app workers',{cpu:16,mem:64,disk:500},{cpu:48,mem:55,disk:58,temp:56}),
+  mk('node-3','app workers',{cpu:16,mem:64,disk:500},{cpu:46,mem:58,disk:44,temp:55}),
+  mk('node-4','GPU inference',{cpu:32,mem:128,disk:1000},{cpu:55,mem:46,disk:35,temp:66},true),
+  mk('node-5','batch + data',{cpu:16,mem:64,disk:1000},{cpu:40,mem:47,disk:54,temp:52})];
+ if(mode==='backup')n.push(mk('node-6','spare (standby)',{cpu:16,mem:64,disk:500},{cpu:6,mem:9,disk:12,temp:38}));
+ else n.forEach(x=>{x.base.cpu+=16;x.base.mem+=13;x.v={...x.base}});
+ S={mode,t:0,nodes:n,sel:'node-3',metric:'mem',log:[],inc:null,memory:SEED.map(r=>({r,isNew:false})),plan:null,applied:{}};
+ for(let i=0;i<40;i++)n.forEach(step);
+ add('acc',mode==='backup'?'Cluster ready: 5 active nodes + 1 spare. Failover readiness is checked every minute.':'Cluster ready: 5 active nodes, no spare. Early warning and survival plans are active.');
+}
+function rnd(a){return (Math.random()*2-1)*a}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function step(n){
+ if(n.state==='down'){n.v={cpu:0,mem:0,disk:n.v.disk,temp:clamp(n.v.temp-2,28,99)}}
+ else KEYS.forEach(k=>{
+  let v=n.v[k];
+  if(n.drift[k])v+=n.drift[k]+rnd(.35); else v+=(n.base[k]-v)*.18+rnd(k==='disk'?.15:.9);
+  n.v[k]=clamp(v,k==='temp'?30:1,k==='temp'?104:100);
+ });
+ KEYS.forEach(k=>{n.hist[k].push(n.v[k]);if(n.hist[k].length>60)n.hist[k].shift()});
+}
+// least-squares trend over last 20 minutes -> minutes until limit
+function fit(a){const m=a.slice(-20),N=m.length;let sx=0,sy=0,sxy=0,sxx=0;m.forEach((y,x)=>{sx+=x;sy+=y;sxy+=x*y;sxx+=x*x});const s=(N*sxy-sx*sy)/(N*sxx-sx*sx||1);return{s,b:(sy-s*sx)/N,last:sy/N+s*(N-1-(N-1)/2)}}
+function eta(n,k){if(n.state==='down'||n.state==='drained')return null;const f=fit(n.hist[k]);if(f.s<.12)return null;const cur=n.v[k];if(cur>=LIM[k])return 0;return Math.max(1,Math.round((LIM[k]-cur)/f.s))}
+function worst(n){let w=null;KEYS.forEach(k=>{const e=eta(n,k);if(e!==null&&(w===null||e<w.e))w={k,e}});return w}
+function active(){return S.nodes.filter(n=>n.state!=='down'&&n.state!=='drained')}
+function readiness(n){
+ const o=active().filter(x=>x!==n);if(!o.length)return{r:0,lab:'No'};
+ const need=k=>n.v[k]/100*n.cap[k];
+ const free=k=>o.reduce((s,x)=>s+Math.max(0,(85-x.v[k]))/100*x.cap[k],0);
+ const r=Math.min(free('cpu')/Math.max(need('cpu'),.1),free('mem')/Math.max(need('mem'),.1));
+ return{r,lab:r>=1?'Yes':r>=.5?'Partial':'No'};
+}
+function add(lvl,txt){S.log.unshift({t:S.t,lvl,txt});if(S.log.length>80)S.log.pop()}
+function nd(id){return S.nodes.find(n=>n.id===id)}
+
+function moveLoad(n,frac){
+ const o=active().filter(x=>x!==n);
+ ['cpu','mem'].forEach(k=>{
+  const load=n.v[k]/100*n.cap[k]*frac;
+  const fr=o.map(x=>Math.max(0,85-x.v[k])/100*x.cap[k]);const tot=fr.reduce((a,b)=>a+b,0)||1;
+  o.forEach((x,i)=>{const add=load*fr[i]/tot/x.cap[k]*100;x.base[k]=clamp(x.base[k]+add,1,99);x.v[k]=clamp(x.v[k]+add,1,99);x.hist[k]=x.hist[k].map(v=>clamp(v+add,1,99))});
+ });
+}
+function drain(n,why){
+ const rd=readiness(n);
+ moveLoad(n,1);n.state='drained';n.drift={cpu:0,mem:0,disk:0,temp:0};n.base={cpu:3,mem:6,disk:n.v.disk,temp:38};
+ const tgt=active().filter(x=>x.id!=='node-'+0).map(x=>x.id).join(', ');
+ add('acc',`Auto-failover: ${n.id} cordoned and drained before ${why}. Workloads moved to ${tgt}. Readiness was ${rd.lab}.`);
+}
+
+function inject(type){
+ if(S.inc&&S.inc.status!=='verified'){add('warn','Finish the open incident first (approve or wait for verification).');render();return}
+ const p=PLAY[type];S.plan=null;S.applied={};
+ if(type==='memleak')nd('node-3').drift.mem=1.15;
+ if(type==='overheat'){const g=nd('node-4');g.drift.temp=.6;g.drift.cpu=.12}
+ if(type==='diskfill')nd('node-2').drift.disk=.85;
+ if(type==='spike'){nd('node-1').drift.cpu=.55;nd('node-2').drift.cpu=.6;nd('node-3').drift.cpu=.5}
+ S.nodes.forEach(n=>n.warned={});
+ S.inc={type,p,status:'watching',t0:S.t,ts:S.t,stage:0};
+ S.sel=p.nodes[0];S.metric=p.metric;
+ add('crit',`Failure injected: ${p.title}.`);
+ if(type==='nodefail'){
+  const n=nd('node-5');const rd=readiness(n);
+  n.state='down';n.drift={cpu:0,mem:0,disk:0,temp:0};
+  if(rd.lab==='Yes'){moveLoad(n,1);add('acc','node-5 down. All 9 pods rescheduled onto nodes with headroom. Users saw no outage.')}
+  else if(rd.lab==='Partial'){moveLoad(n,.6);add('warn','node-5 down. Only critical pods (6 of 9) fit elsewhere; 3 batch pods are pending.')}
+  else{moveLoad(n,.3);add('crit','node-5 down. Cluster has no room: 6 of 9 pods pending. Survival plan needed.')}
+  startDx();
+ }
+ render();
+}
+function startDx(){if(S.inc.status==='watching'){S.inc.status='diagnosing';S.inc.ts=S.t;add('acc',`Agent opened incident ${incId()}: collecting logs, metrics, events and recalling similar incidents from memory.`)}}
+function incId(){return 'INC-'+String(440+S.memory.filter(m=>m.isNew).length).padStart(4,'0')}
+
+function approve(){
+ const I=S.inc;if(!I||I.status!=='awaiting')return;
+ I.status='remediating';I.ts=S.t;
+ I.p.nodes.forEach(id=>{const n=nd(id);n.drift={cpu:0,mem:0,disk:0,temp:0};
+  if(n.state==='drained'||n.state==='down'){n.state='ok';n.base={...n.base,cpu:20,mem:24,temp:50};if(I.type==='diskfill')n.base.disk=40}
+  else{if(I.type==='diskfill')n.base.disk=40; if(I.type==='overheat')n.base.temp=60}});
+ add('acc',`Safety gate approved. Running fix: ${I.p.fix}.`);render();
+}
+function applyPlan(i){
+ const P=S.plan;if(!P||S.applied[i])return;const n=nd(P.node);const o=P.opts[i];
+ S.applied[i]=true;
+ if(o.cpu){n.v.cpu-=o.cpu;n.base.cpu-=o.cpu}if(o.mem){n.v.mem-=o.mem;n.base.mem-=o.mem}if(o.temp){n.v.temp-=o.temp;n.base.temp-=o.temp}
+ KEYS.forEach(k=>{if(n.drift[k])n.drift[k]*=o.slow;n.hist[k]=n.hist[k].map((x,j,a)=>j<a.length-6?x:n.v[k])});
+ add('ok',`Survival step on ${n.id}: ${o.t}. This buys time without a spare node.`);render();
+}
+function mkPlan(n,k){
+ const o=[];
+ o.push({t:'Pause batch and report jobs',eff:'−15% CPU · −12% mem',cpu:15,mem:12,slow:.7});
+ o.push({t:'Scale non-critical services to 1 replica',eff:'−10% CPU · −8% mem',cpu:10,mem:8,slow:.8});
+ if(k==='temp'||n.gpu)o.push({t:'Cap GPU power limit to 80%',eff:'−7 °C · slower inference',temp:7,cpu:4,slow:.5});
+ else if(k==='disk')o.push({t:'Compress and move old logs to object storage',eff:'slows disk growth 60%',slow:.4});
+ else o.push({t:'Shed low-priority traffic at gateway',eff:'protects checkout + login',cpu:8,mem:5,slow:.6});
+ return{node:n.id,metric:k,opts:o};
+}
+
+function tick(){
+ S.t++;S.nodes.forEach(step);
+ const I=S.inc;
+ // early warnings + failover decisions
+ active().forEach(n=>{
+  const w=worst(n);
+  if(w&&w.e<=60&&!n.warned[w.k]){n.warned[w.k]=1;add('warn',`Early warning: ${n.id} ${LBL[w.k].toLowerCase()} will hit ${LIM[w.k]}${w.k==='temp'?' °C':'%'} in ~${w.e} min (trend forecast).`);if(I&&I.status==='watching'&&I.p.nodes.includes(n.id))startDx()}
+  if(w&&w.e<=25){
+   const rd=readiness(n);
+   if(S.mode==='backup'&&$('auto').checked&&rd.lab==='Yes'&&I&&I.p.nodes.includes(n.id)&&I.type!=='spike'){drain(n,`${LBL[w.k].toLowerCase()} limit`)}
+   else if(!S.plan||S.plan.node!==n.id){if(S.mode==='nobackup'||rd.lab!=='Yes'){S.plan=mkPlan(n,w.k);S.applied={};add('crit',`No safe place to move ${n.id}'s load (readiness ${rd.lab}). Survival plan ready.`)}}
+  }
+  KEYS.forEach(k=>{if(n.v[k]>=LIM[k]&&!n.warned[k+'x']){n.warned[k+'x']=1;add('crit',`${n.id} ${LBL[k].toLowerCase()} at limit (${n.v[k].toFixed(0)}${k==='temp'?' °C':'%'}).`)}});
+ });
+ if(I){
+  if(I.status==='watching'&&S.t-I.t0>=6)startDx();
+  if(I.status==='diagnosing'&&S.t-I.ts>=3){I.status='awaiting';I.ts=S.t;add('acc',`Diagnosis ready. Best memory match ${I.p.recall[0][0]} (similarity ${I.p.recall[0][2].toFixed(2)}). Waiting for safety-gate approval.`)}
+  if(I.status==='remediating'&&S.t-I.ts>=6){
+   const ok=I.p.nodes.every(id=>{const n=nd(id);const w=worst(n);return n.state!=='down'&&(!w||w.e>60)});
+   if(ok){I.status='verified';I.ts=S.t;const id=incId();const mins=S.t-I.t0;
+    S.memory.unshift({r:[id,I.p.type,I.p.root,I.p.fix,'verified',mins+' min'],isNew:true});
+    add('ok',`Recovery verified by health checks. ${id} written to memory as a verified fix (${mins} min end to end).`);S.plan=null}
+  }
+ }
+ render();
+}
+
+/* ---------- render ---------- */
+function cls(k,v){const r=v/LIM[k];return r>=.94?'c':r>=.8?'w':''}
+function fmtE(e){return e===null?'stable':e===0?'at limit':`~${e} min`}
+function render(){
+ $('clock').textContent='T+'+String(S.t).padStart(3,'0')+' min';
+ $('m-backup').setAttribute('aria-pressed',S.mode==='backup');$('m-nobackup').setAttribute('aria-pressed',S.mode==='nobackup');
+ renderSum();renderNodes();renderChart();renderAgent();renderThermal();renderMemory();renderLog();
+}
+function renderSum(){
+ const A=S.nodes.filter(n=>n.state!=='down');
+ const tot=k=>A.reduce((s,n)=>s+n.cap[k],0),used=k=>A.reduce((s,n)=>s+n.v[k]/100*n.cap[k],0);
+ const c=[tot('cpu'),used('cpu')],m=[tot('mem'),used('mem')],d=[tot('disk'),used('disk')];
+ const hot=S.nodes.reduce((a,n)=>n.v.temp>a.v.temp?n:a);
+ const act=active();const cov=act.filter(n=>readiness(n).lab==='Yes').length;
+ const warns=act.filter(n=>{const w=worst(n);return w&&w.e<=60}).length;
+ const t=(k,v,s,p)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>${p!=null?`<div class="cap"><i style="width:${p}%"></i></div>`:''}</div>`;
+ $('sum').innerHTML=
+  t('CPU',`${c[1].toFixed(0)}<small>/${c[0]} cores</small>`,`${(c[0]-c[1]).toFixed(0)} cores free`,c[1]/c[0]*100)+
+  t('Memory',`${m[1].toFixed(0)}<small>/${m[0]} GB</small>`,`${(m[0]-m[1]).toFixed(0)} GB free`,m[1]/m[0]*100)+
+  t('Storage',`${(d[1]/1000).toFixed(2)}<small>/${(d[0]/1000).toFixed(1)} TB</small>`,`${((d[0]-d[1])/1000).toFixed(2)} TB free`,d[1]/d[0]*100)+
+  t('Hottest',`${hot.v.temp.toFixed(0)} °C`,`${hot.id}${hot.v.temp>=85?' · throttling':''}`)+
+  t('Failover ready',`${cov}/${act.length}`,`nodes whose load fits elsewhere`)+
+  t('Early warnings',`${warns}`,warns?'limit reached within 60 min':'no limit in next 60 min');
+ document.querySelectorAll('.tile .v small').forEach(s=>{s.style.fontSize='13px';s.style.color='var(--muted)';s.style.fontWeight='400'});
+}
+function renderNodes(){
+ $('nodes').innerHTML=S.nodes.map(n=>{
+  const off=n.state==='down'||n.state==='drained';const w=worst(n);const rd=off?null:readiness(n);
+  let pill='<span class="pill p-ok">Healthy</span>';
+  if(n.state==='down')pill='<span class="pill p-crit">Down</span>';
+  else if(n.state==='drained')pill='<span class="pill p-mut">Drained</span>';
+  else if(n.role.includes('spare'))pill='<span class="pill p-acc">Spare</span>';
+  if(!off&&w&&w.e<=25)pill='<span class="pill p-crit">At risk</span>';else if(!off&&w&&w.e<=60)pill='<span class="pill p-warn">Warning</span>';
+  const bars=KEYS.map(k=>{const v=n.v[k];const pct=k==='temp'?clamp((v-30)/75*100,0,100):v;
+   const val=k==='temp'?`${v.toFixed(0)}°C`:k==='disk'?`${v.toFixed(0)}%`:`${v.toFixed(0)}%`;
+   return `<div class="bar"><span>${LBL[k]}</span><div class="t"><i class="${cls(k,v)}" style="width:${pct}%"></i></div><span class="n">${val}</span></div>`}).join('');
+  const rdp=rd?`<span>Failover: <b class="pill ${rd.lab==='Yes'?'p-ok':rd.lab==='Partial'?'p-warn':'p-crit'}">${rd.lab}</b></span>`:'<span>Failover: —</span>';
+  const nx=off?'<span>—</span>':`<span>${w?`${LBL[w.k]} limit <b class="mono">${fmtE(w.e)}</b>`:'No limit ahead'}</span>`;
+  return `<button class="node ${off?'off':''} ${S.sel===n.id?'sel':''}" data-act="sel" data-v="${n.id}"><div class="hd"><div><div class="id">${n.id}</div><div class="role">${n.role} · ${n.cap.cpu}c/${n.cap.mem}G${n.gpu?' · GPU':''}</div></div>${pill}</div>${bars}${off?`<div class="ov">${n.state==='down'?'No heartbeat':'Workloads moved off'}</div>`:''}<div class="ft">${nx}${rdp}</div></button>`}).join('');
+}
+function renderChart(){
+ const n=nd(S.sel),k=S.metric;
+ $('fc-title').textContent=`Forecast · ${n.id}`;
+ $('tabs').innerHTML=KEYS.map(x=>`<button data-act="metric" data-v="${x}" aria-pressed="${x===k}">${LBL[x]}</button>`).join('');
+ const W=560,H=230,L=38,R=10,T=12,B=26,pw=W-L-R,ph=H-T-B;
+ const lo=k==='temp'?30:0,hi=k==='temp'?105:100;
+ const X=i=>L+i/120*pw,Y=v=>T+ph-(clamp(v,lo,hi)-lo)/(hi-lo)*ph;
+ const h=n.hist[k];const off=60-h.length;
+ let g='';
+ const ticks=k==='temp'?[40,60,80,100]:[0,25,50,75,100];
+ ticks.forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${t}</text>`});
+ [0,30,60,90,120].forEach(m=>{g+=`<text x="${X(m)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${m-60===0?'now':(m-60>0?'+':'')+(m-60)+'m'}</text>`});
+ g+=`<line x1="${X(60)}" x2="${X(60)}" y1="${T}" y2="${T+ph}" stroke="var(--muted)" stroke-dasharray="2 3"/>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(LIM[k])}" y2="${Y(LIM[k])}" stroke="var(--crit)" stroke-dasharray="5 4" stroke-width="1.4"/><text x="${W-R-2}" y="${Y(LIM[k])-5}" text-anchor="end" font-size="10.5" fill="var(--crit)" font-family="IBM Plex Mono,monospace">limit ${LIM[k]}${k==='temp'?'°C':'%'}</text>`;
+ const pts=h.map((v,i)=>[X(i+off),Y(v)]);
+ if(pts.length){
+  g+=`<path d="M${pts[0][0]},${Y(lo)} L${pts.map(p=>p.join(',')).join(' L')} L${pts[pts.length-1][0]},${Y(lo)} Z" fill="var(--accent)" opacity=".12"/>`;
+  g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+  const f=fit(h),cur=h[h.length-1];const e=eta(n,k);
+  if(n.state!=='down'&&n.state!=='drained'){
+   const endM=e!==null?Math.min(60,e):60;const endV=e!==null&&e<=60?LIM[k]:cur+Math.max(f.s,-0.5)*60*(f.s>0?1:.2);
+   g+=`<line x1="${X(60)}" y1="${Y(cur)}" x2="${X(60+endM)}" y2="${Y(endV)}" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 4"/>`;
+   if(e!==null&&e<=60)g+=`<circle cx="${X(60+e)}" cy="${Y(LIM[k])}" r="5" fill="var(--crit)"/><text x="${clamp(X(60+e),L+40,W-R-40)}" y="${Y(LIM[k])+18}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--crit)" font-family="IBM Plex Sans,sans-serif">limit in ~${e} min</text>`;
+  }
+  g+=`<circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="4" fill="var(--accent)"/>`;
+ }
+ $('chart').innerHTML=g;
+ const e=eta(n,k),f=fit(h);const rd=(n.state==='down'||n.state==='drained')?null:readiness(n);
+ $('fcread').innerHTML=`<div><div class="k">Now</div><div class="v">${n.v[k].toFixed(1)}${k==='temp'?' °C':'%'}</div></div><div><div class="k">Trend</div><div class="v">${f.s>=0?'+':''}${f.s.toFixed(2)}/min</div></div><div><div class="k">Time to limit</div><div class="v">${n.state==='down'?'node down':fmtE(e)}</div></div>`;
+ // alert box
+ let a='';
+ const P=S.plan;
+ if(P&&P.node===n.id){
+  const pn=nd(P.node);const w=worst(pn);
+  a=`<div class="alert crit"><h3>No spare capacity for ${pn.id}</h3><p>${LBL[P.metric]} reaches its limit in <b class="mono">${fmtE(w?w.e:null)}</b>. Moving its load would overload other nodes, so MEMOIR suggests a survival plan. Each step buys time; critical services (checkout, login) stay up.</p><div class="plan">${P.opts.map((o,i)=>`<button data-act="plan" data-v="${i}" ${S.applied[i]?'disabled':''}><span>${S.applied[i]?'✓ ':''}${o.t}</span><span class="eff">${o.eff}</span></button>`).join('')}</div></div>`;
+ }else if(n.state==='drained'){a=`<div class="alert ok"><h3>${n.id} drained before failure</h3><p>Load moved to nodes with headroom while there was still time. Users saw no outage.</p></div>`}
+ else if(n.state==='down'){a=`<div class="alert crit"><h3>${n.id} is down</h3><p>Pods were rescheduled based on failover readiness. See the timeline for what moved.</p></div>`}
+ else if(e!==null&&e<=60){a=`<div class="alert warn"><h3>Early warning</h3><p>${LBL[k]} on ${n.id} hits the limit in ~${e} min. Failover readiness: <b>${rd?rd.lab:'—'}</b>. ${S.mode==='backup'?'If it drops under 25 min, MEMOIR drains the node automatically.':'No spare node, so a survival plan appears under 25 min.'}</p></div>`}
+ else a=`<div class="alert"><p class="hint" style="margin:0">Model: least-squares trend on the last 20 minutes (prototype). Full build: Prophet / XGBoost on 6 h of history, Isolation Forest for thermal anomalies.</p></div>`;
+ $('alertbox').innerHTML=a;
+}
+function renderAgent(){
+ const I=S.inc;const st=$('incstate');
+ if(!I){st.className='pill p-mut';st.textContent='Idle';$('agent').innerHTML='<div class="empty">No open incident. Inject a failure above to watch MEMOIR predict it, diagnose it with memory, fix it behind a safety gate, and learn from it.</div>';return}
+ const map={watching:['p-warn','Watching'],diagnosing:['p-acc','Diagnosing'],awaiting:['p-warn','Needs approval'],remediating:['p-acc','Fixing'],verified:['p-ok','Verified']};
+ st.className='pill '+map[I.status][0];st.textContent=map[I.status][1];
+ const order=['watching','diagnosing','awaiting','remediating','verified'];const ix=order.indexOf(I.status);
+ const names=['Detect','Context + recall','Diagnose','Safety gate','Fix','Verify','Learn'];
+ const prog=[0,2,3,4,6][ix];
+ const steps=names.map((s,i)=>`<span class="${i<prog?'done':i===prog?'now':''}">${s}</span>`).join('');
+ const p=I.p,shown=ix>=1;
+ $('agent').innerHTML=`<div class="inc-h"><div><h3>${p.title}</h3><div class="meta">${p.type} · opened T+${String(I.t0).padStart(3,'0')} · ${p.nodes.join(', ')}</div></div></div>
+ <div class="steps">${steps}</div>
+ <div class="hint">${p.signals}</div>
+ ${shown?`<div class="cmp">
+  <div><h4>Without memory (cold start)</h4><div class="row"><span>Investigation steps</span><b>${p.nomem.steps}</b></div><div class="row"><span>Time to diagnosis</span><b>~${p.nomem.mins} min</b></div><ul>${p.nomem.hyp.map(h=>`<li>${h}</li>`).join('')}</ul></div>
+  <div class="mem"><h4>With MEMOIR memory</h4><div class="row"><span>Investigation steps</span><b>${p.withmem.steps}</b></div><div class="row"><span>Time to diagnosis</span><b>~${p.withmem.mins} min</b></div><ul><li>Checks the proven cause first</li><li>Skips the fix that failed before</li></ul></div>
+ </div>
+ <div class="recall"><div class="hint" style="margin-bottom:4px">Recalled from memory (pgvector similarity)</div>${p.recall.map(r=>`<div class="rc"><span class="mono">${r[0]}</span><span>${r[1]} <span class="pill ${r[3].startsWith('failed')?'p-crit':'p-ok'}">${r[3]}</span></span><div class="sb"><i style="width:${r[2]*100}%"></i></div><span class="mono">${r[2].toFixed(2)}</span></div>`).join('')}</div>`:''}
+ ${ix>=2?`<div class="dx"><div class="r"><span>Root cause</span><span>${p.root}</span></div><div class="r"><span>Proposed fix</span><span>${p.fix}</span></div><div class="r"><span>Risk</span><span>Medium · reversible · rollback plan stored</span></div></div>
+ <div class="gate"><span class="hint">${I.status==='awaiting'?'Safety gate: a person approves before any change.':I.status==='remediating'?'Fix running. Verifying recovery with health checks…':'Recovery verified. Incident saved to memory.'}</span>${I.status==='awaiting'?'<button class="btn primary" data-act="approve">Approve fix</button>':''}</div>`:''}
+ <div class="hint" style="margin-top:8px">Step and time figures are illustrative for the demo.</div>`;
+}
+function spark(a){const lo=30,hi=100,w=200,h=26;return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line x1="0" x2="${w}" y1="${h-(90-lo)/(hi-lo)*h}" y2="${h-(90-lo)/(hi-lo)*h}" stroke="var(--crit)" stroke-dasharray="3 3" stroke-width="1"/><polyline fill="none" stroke="var(--accent)" stroke-width="1.6" points="${a.map((v,i)=>`${i/(a.length-1)*w},${h-(clamp(v,lo,hi)-lo)/(hi-lo)*h}`).join(' ')}"/></svg>`}
+function renderThermal(){
+ $('thermal').innerHTML=S.nodes.map(n=>{const t=n.v.temp;const st=n.state==='down'?['p-mut','No signal']:t>=90?['p-crit','Critical']:t>=85?['p-crit','Throttling']:t>=75?['p-warn','Elevated']:['p-ok','Normal'];
+  return `<div class="th"><span class="mono">${n.id}</span>${spark(n.hist.temp)}<span class="mono" style="text-align:right">${t.toFixed(0)}°C</span><span class="pill ${st[0]}" style="justify-self:end">${st[1]}</span></div>`}).join('')+
+  `<p class="hint" style="margin:8px 0 0">Source in full build: node_exporter hwmon (CPU), NVIDIA DCGM (GPU), IPMI fan speed. Linked to app latency for cross-layer diagnosis.</p>`;
+}
+function renderMemory(){
+ $('memory').innerHTML=`<table><thead><tr><th>ID</th><th>Failure type</th><th>Root cause</th><th>Action taken</th><th>Outcome</th><th>Resolved</th></tr></thead><tbody>${S.memory.map(m=>`<tr class="${m.isNew?'new':''}"><td class="id">${m.r[0]}${m.isNew?' <span class="pill p-acc">new</span>':''}</td><td>${m.r[1]}</td><td>${m.r[2]}</td><td>${m.r[3]}</td><td><span class="pill ${m.r[4].startsWith('failed')?'p-crit':'p-ok'}">${m.r[4]}</span></td><td class="mono">${m.r[5]}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderLog(){
+ $('log').innerHTML=S.log.map(e=>`<div class="ev ${e.lvl}"><span class="tm">T+${String(e.t).padStart(3,'0')}</span><span class="dot"></span><span>${e.txt}</span></div>`).join('');
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==='sel'){S.sel=v;const n=nd(v);const w=worst(n);if(w)S.metric=w.k;render()}
+ if(a==='metric'){S.metric=v;render()}
+ if(a==='inject')inject(v);
+ if(a==='approve')approve();
+ if(a==='plan')applyPlan(+v);
+ if(a==='mode'){init(v);render()}
+ if(a==='reset'){init(S.mode);render()}
+ if(a==='pause'){paused=!paused;b.textContent=paused?'Resume':'Pause'}
+});
+init('backup');render();
+timer=setInterval(()=>{if(!paused&&!document.hidden)tick()},800);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+playwright==1.47.0
+matplotlib==3.9.2

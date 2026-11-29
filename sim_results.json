@@ -1,0 +1,2282 @@
+[
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 1,
+  "control": {
+   "d25": 13,
+   "e25": 23,
+   "warn": 8,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 31,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 59,
+   "act": 13,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72.2,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 67.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 2,
+  "control": {
+   "d25": 13,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": 30,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 52,
+   "act": 13,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72.1,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 68,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 3,
+  "control": {
+   "d25": 14,
+   "e25": 23,
+   "warn": 10,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 31,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 53,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 73.1,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.9,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 4,
+  "control": {
+   "d25": 14,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": 32,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 56,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.2,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 5,
+  "control": {
+   "d25": 12,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 30,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 53,
+   "act": 12,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.4,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 67.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 6,
+  "control": {
+   "d25": 13,
+   "e25": 23,
+   "warn": 8,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": 32,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 57,
+   "act": 13,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 68.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 7,
+  "control": {
+   "d25": 12,
+   "e25": 22,
+   "warn": 8,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": 30,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 52,
+   "act": 12,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 68.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 8,
+  "control": {
+   "d25": 13,
+   "e25": 23,
+   "warn": 8,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": 30,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 55,
+   "act": 13,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72.9,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 68.3,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 9,
+  "control": {
+   "d25": 13,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": 31,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 51,
+   "act": 13,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 67.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "backup",
+  "seed": 10,
+  "control": {
+   "d25": 11,
+   "e25": 23,
+   "warn": 7,
+   "warnEta": 48,
+   "act": null,
+   "actKind": null,
+   "limit": 30,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 7,
+   "warnEta": 48,
+   "act": 11,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 7,
+   "warnEta": 48,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 69.7,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 1,
+  "control": {
+   "d25": 9,
+   "e25": 24,
+   "warn": 7,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": 18,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 9,
+   "e25": 24,
+   "warn": 7,
+   "warnEta": 56,
+   "act": 9,
+   "actKind": "survival",
+   "limit": 98,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": 9,
+   "e25": 24,
+   "warn": 7,
+   "warnEta": 56,
+   "act": 9,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 80.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 2,
+  "control": {
+   "d25": 9,
+   "e25": 22,
+   "warn": 6,
+   "warnEta": 50,
+   "act": null,
+   "actKind": null,
+   "limit": 19,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 9,
+   "e25": 22,
+   "warn": 6,
+   "warnEta": 50,
+   "act": 9,
+   "actKind": "survival",
+   "limit": 100,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": 9,
+   "e25": 22,
+   "warn": 6,
+   "warnEta": 50,
+   "act": 9,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 80,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 3,
+  "control": {
+   "d25": 7,
+   "e25": 21,
+   "warn": 5,
+   "warnEta": 40,
+   "act": null,
+   "actKind": null,
+   "limit": 17,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 7,
+   "e25": 21,
+   "warn": 5,
+   "warnEta": 40,
+   "act": 7,
+   "actKind": "survival",
+   "limit": 100,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": 7,
+   "e25": 21,
+   "warn": 5,
+   "warnEta": 40,
+   "act": 7,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 79.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 4,
+  "control": {
+   "d25": 9,
+   "e25": 21,
+   "warn": 6,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": 19,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 9,
+   "e25": 21,
+   "warn": 6,
+   "warnEta": 51,
+   "act": 9,
+   "actKind": "survival",
+   "limit": 106,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": 9,
+   "e25": 21,
+   "warn": 6,
+   "warnEta": 51,
+   "act": 9,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 79.6,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 5,
+  "control": {
+   "d25": 10,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 49,
+   "act": null,
+   "actKind": null,
+   "limit": 20,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 10,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 49,
+   "act": 10,
+   "actKind": "survival",
+   "limit": 114,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 49,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 79.4,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 6,
+  "control": {
+   "d25": 10,
+   "e25": 23,
+   "warn": 8,
+   "warnEta": 44,
+   "act": null,
+   "actKind": null,
+   "limit": 21,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 10,
+   "e25": 23,
+   "warn": 8,
+   "warnEta": 44,
+   "act": 10,
+   "actKind": "survival",
+   "limit": 100,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 44,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 79.7,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 7,
+  "control": {
+   "d25": 9,
+   "e25": 25,
+   "warn": 7,
+   "warnEta": 47,
+   "act": null,
+   "actKind": null,
+   "limit": 19,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 9,
+   "e25": 25,
+   "warn": 7,
+   "warnEta": 47,
+   "act": 9,
+   "actKind": "survival",
+   "limit": 110,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": 9,
+   "e25": 25,
+   "warn": 7,
+   "warnEta": 47,
+   "act": 9,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 78.5,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 8,
+  "control": {
+   "d25": 10,
+   "e25": 20,
+   "warn": 7,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": 21,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 10,
+   "e25": 20,
+   "warn": 7,
+   "warnEta": 57,
+   "act": 10,
+   "actKind": "survival",
+   "limit": 106,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 7,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 80.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 9,
+  "control": {
+   "d25": 8,
+   "e25": 25,
+   "warn": 6,
+   "warnEta": 46,
+   "act": null,
+   "actKind": null,
+   "limit": 18,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 8,
+   "e25": 25,
+   "warn": 6,
+   "warnEta": 46,
+   "act": 8,
+   "actKind": "survival",
+   "limit": 101,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": 8,
+   "e25": 25,
+   "warn": 6,
+   "warnEta": 46,
+   "act": 8,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 79.4,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "memleak",
+  "mode": "nobackup",
+  "seed": 10,
+  "control": {
+   "d25": 11,
+   "e25": 20,
+   "warn": 8,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": 22,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 11,
+   "e25": 20,
+   "warn": 8,
+   "warnEta": 57,
+   "act": 11,
+   "actKind": "survival",
+   "limit": 100,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 78.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 1,
+  "control": {
+   "d25": 14,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": 38,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 58,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 75.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 72.3,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 2,
+  "control": {
+   "d25": 16,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 55,
+   "act": 16,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.6,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 72.3,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 3,
+  "control": {
+   "d25": 19,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 45,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 59,
+   "act": 19,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.4,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 70.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 4,
+  "control": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 55,
+   "act": 15,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.9,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 72.7,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 5,
+  "control": {
+   "d25": 14,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 56,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 74.8,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 6,
+  "control": {
+   "d25": 17,
+   "e25": 24,
+   "warn": 10,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 38,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 59,
+   "act": 17,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 7,
+  "control": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 53,
+   "act": 18,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.2,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 70.7,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 8,
+  "control": {
+   "d25": 17,
+   "e25": 23,
+   "warn": 11,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 11,
+   "warnEta": 58,
+   "act": 17,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.3,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 9,
+  "control": {
+   "d25": 16,
+   "e25": 23,
+   "warn": 10,
+   "warnEta": 60,
+   "act": null,
+   "actKind": null,
+   "limit": 40,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 60,
+   "act": 16,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.1,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "backup",
+  "seed": 10,
+  "control": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 12,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": 39,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 12,
+   "warnEta": 52,
+   "act": 18,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 76.2,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 1,
+  "control": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 59,
+   "act": 18,
+   "actKind": "survival",
+   "limit": 147,
+   "maxv": 91,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.3,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 2,
+  "control": {
+   "d25": 20,
+   "e25": 25,
+   "warn": 12,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 42,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 20,
+   "e25": 25,
+   "warn": 12,
+   "warnEta": 53,
+   "act": 20,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 89.3,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 72,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 3,
+  "control": {
+   "d25": 17,
+   "e25": 24,
+   "warn": 11,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": 42,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 17,
+   "e25": 24,
+   "warn": 11,
+   "warnEta": 51,
+   "act": 17,
+   "actKind": "survival",
+   "limit": 138,
+   "maxv": 92.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 70.9,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 4,
+  "control": {
+   "d25": 16,
+   "e25": 24,
+   "warn": 8,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 39,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 16,
+   "e25": 24,
+   "warn": 8,
+   "warnEta": 59,
+   "act": 16,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 89.9,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.3,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 5,
+  "control": {
+   "d25": 16,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": 40,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 16,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 58,
+   "act": 16,
+   "actKind": "survival",
+   "limit": 138,
+   "maxv": 91.6,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 72.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 6,
+  "control": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 42,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 59,
+   "act": 18,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 90,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 71.5,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 7,
+  "control": {
+   "d25": 19,
+   "e25": 23,
+   "warn": 12,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": 43,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 19,
+   "e25": 23,
+   "warn": 12,
+   "warnEta": 58,
+   "act": 19,
+   "actKind": "survival",
+   "limit": 143,
+   "maxv": 91.5,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 70.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 8,
+  "control": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 11,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 43,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 11,
+   "warnEta": 59,
+   "act": 18,
+   "actKind": "survival",
+   "limit": 128,
+   "maxv": 91.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 70.7,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 9,
+  "control": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 55,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 134,
+   "maxv": 92.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 72,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "overheat",
+  "mode": "nobackup",
+  "seed": 10,
+  "control": {
+   "d25": 17,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 54,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 104,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 17,
+   "e25": 25,
+   "warn": 8,
+   "warnEta": 54,
+   "act": 17,
+   "actKind": "survival",
+   "limit": null,
+   "maxv": 89.4,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 8,
+   "warnEta": 54,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 73,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 1,
+  "control": {
+   "d25": 15,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 60,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 60,
+   "act": 15,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.3,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 60,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 2,
+  "control": {
+   "d25": 16,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": 36,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 59,
+   "act": 16,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.9,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 59,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 3,
+  "control": {
+   "d25": 16,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 54,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 54,
+   "act": 16,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.7,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.2,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 4,
+  "control": {
+   "d25": 14,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 35,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 53,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.1,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.6,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 5,
+  "control": {
+   "d25": 16,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": 39,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 10,
+   "warnEta": 55,
+   "act": 16,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.8,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.3,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 6,
+  "control": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": 39,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 56,
+   "act": 15,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.6,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 56,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.2,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 7,
+  "control": {
+   "d25": 16,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": 38,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 58,
+   "act": 16,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 72.3,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 8,
+  "control": {
+   "d25": 14,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 38,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 53,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.4,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.6,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 9,
+  "control": {
+   "d25": 14,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": 35,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 52,
+   "act": 14,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.6,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.4,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "backup",
+  "seed": 10,
+  "control": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": 36,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 53,
+   "act": 15,
+   "actKind": "drain",
+   "limit": null,
+   "maxv": 71.5,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 53,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 1,
+  "control": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 10,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 10,
+   "warnEta": 51,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 117,
+   "maxv": 96,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 2,
+  "control": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 54,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 9,
+   "warnEta": 54,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 103,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 54,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.6,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 3,
+  "control": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 60,
+   "act": null,
+   "actKind": null,
+   "limit": 41,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 18,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 60,
+   "act": 18,
+   "actKind": "survival",
+   "limit": 118,
+   "maxv": 95.6,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 60,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.2,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 4,
+  "control": {
+   "d25": 15,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": 36,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 58,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 115,
+   "maxv": 96.3,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 58,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.6,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 5,
+  "control": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 57,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 116,
+   "maxv": 98.2,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.1,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 6,
+  "control": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 10,
+   "warnEta": 52,
+   "act": null,
+   "actKind": null,
+   "limit": 38,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 24,
+   "warn": 10,
+   "warnEta": 52,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 108,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.4,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 7,
+  "control": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 10,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 15,
+   "e25": 23,
+   "warn": 10,
+   "warnEta": 51,
+   "act": 15,
+   "actKind": "survival",
+   "limit": 138,
+   "maxv": 92.4,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 8,
+  "control": {
+   "d25": 14,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": 36,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 14,
+   "e25": 25,
+   "warn": 9,
+   "warnEta": 55,
+   "act": 14,
+   "actKind": "survival",
+   "limit": 104,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 55,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.6,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 9,
+  "control": {
+   "d25": 14,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": 35,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 14,
+   "e25": 24,
+   "warn": 9,
+   "warnEta": 51,
+   "act": 14,
+   "actKind": "survival",
+   "limit": 102,
+   "maxv": 99.8,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": 9,
+   "warnEta": 51,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 66.8,
+   "status": "verified"
+  }
+ },
+ {
+  "type": "diskfill",
+  "mode": "nobackup",
+  "seed": 10,
+  "control": {
+   "d25": 16,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 57,
+   "act": null,
+   "actKind": null,
+   "limit": 37,
+   "maxv": 100,
+   "status": "awaiting"
+  },
+  "failover": {
+   "d25": 16,
+   "e25": 25,
+   "warn": 10,
+   "warnEta": 57,
+   "act": 16,
+   "actKind": "survival",
+   "limit": 120,
+   "maxv": 95.9,
+   "status": "awaiting"
+  },
+  "fullloop": {
+   "d25": null,
+   "e25": null,
+   "warn": null,
+   "warnEta": null,
+   "act": null,
+   "actKind": null,
+   "limit": null,
+   "maxv": 65,
+   "status": "verified"
+  }
+ }
+]
