@@ -61,7 +61,7 @@ Each scenario is run with seeds 1 to 10 in three arms: control (no action), fail
 | Marri Venkata Sai | 2300080192 | Forecast models |
 | Kamireddy Tulasi Rama Krishna Mohan | 2300080268 | Thermal anomaly detection |
 | Kanulla Poojitha | 2300080311 | Headroom service and StackStorm actions |
-| Mahesh Kandukuri | 2300080347 | Console on live data and memory store |
+| Kandukuri Mahesh | 2300080347 | Console on live data and memory store |
 
 ## AI assistance disclosure
 
