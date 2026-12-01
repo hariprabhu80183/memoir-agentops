@@ -34,7 +34,9 @@ docs/figures/                 Architecture, data model, lifecycle and readiness 
 
 Live demo: https://hariprabhu80183.github.io/memoir-agentops/ (GitHub Pages, served from `main`).
 
-Or open `console/index.html` in any modern browser. Choose "Has spare node" or "No spare node", then press an "Inject failure" button. One simulated minute passes every 0.8 seconds.
+Or open `console/index.html` in any modern browser.
+
+Console v0.2 (on `main`) adds a guided demo, speed control (1x/2x/4x), a "How it works" panel, light/dark theme and keyboard shortcuts. The simulation, forecast, readiness, drain and survival-plan logic is unchanged from v0.1, which the report cites at commit `8ac7af7`. Choose "Has spare node" or "No spare node", then press an "Inject failure" button. One simulated minute passes every 0.8 seconds.
 
 ## Reproduce the simulation results
 

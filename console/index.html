@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEMOIR Console</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="MEMOIR Console: predicts resource and thermal limits on a Kubernetes cluster, checks failover readiness, drains or runs a survival plan, and diagnoses incidents with verified memory behind a human safety gate. KL University capstone, Team 99.">
+<meta property="og:title" content="MEMOIR Console · Predict, failover, diagnose, remember">
+<meta property="og:description" content="Interactive prototype of MEMOIR (CLOUD-02), KL University capstone Team 99. Simulated telemetry.">
+<meta name="theme-color" content="#8A1C1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238A1C1C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='17' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: ops console — header bar, summary strip, node grid + forecast, agent + thermal, memory + timeline */
@@ -164,6 +168,43 @@ tr.new td{background:var(--accent-soft)}
 @media (max-width:1100px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.g2,.g2b{grid-template-columns:1fr}}
 @media (max-width:720px){.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:1fr}.fc-read{grid-template-columns:1fr 1fr}}
 @media (max-width:460px){.sum{grid-template-columns:1fr 1fr}.nodes{grid-template-columns:1fr}.rc{grid-template-columns:64px minmax(0,1fr) 40px}.rc .sb{display:none}.th{grid-template-columns:58px minmax(0,1fr) 46px}.th .pill{display:none}}
+/* v0.2 additions */
+.tagsim{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);margin-left:8px;vertical-align:3px;white-space:nowrap}
+.brand .sub2{font-size:12px;color:var(--muted);margin-top:1px}
+.seg.sp button{padding:7px 9px;font-family:var(--mono);font-size:12.5px}
+[hidden]{display:none!important}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
+.btn svg{width:15px;height:15px}
+.scen .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.scen .right .btn{border-style:solid}
+.scen .right .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.scen .right .btn.primary:hover{color:#fff}
+.scen .right .btn:not(.primary):hover{border-color:var(--accent);color:var(--fg)}
+.scen button[disabled]{opacity:.5;cursor:not-allowed}
+.demo{display:flex;gap:14px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px}
+.demo .no{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+.demo p{margin:0;font-size:14px;flex:1;min-width:0}
+.demo .pr{height:4px;border-radius:2px;background:var(--surface);overflow:hidden;margin-top:7px;border:1px solid var(--line)}
+.demo .pr i{display:block;height:100%;background:var(--accent);transition:width .4s}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;max-width:760px;width:calc(100% - 32px);background:var(--surface);color:var(--fg)}
+dialog::backdrop{background:rgba(10,18,22,.5)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dlg-h h2{margin:0;font-size:17px}
+.dlg-b{padding:16px 18px;max-height:75vh;overflow:auto;font-size:13.5px}
+.dlg-b h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 6px}
+.dlg-b h3:first-child{margin-top:0}
+.dlg-b p{margin:0 0 8px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.flow span{background:var(--sunken);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.flow b{color:var(--muted);font-weight:400}
+.eq{font-family:var(--mono);background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 8px;overflow-x:auto;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kv b{display:block;font-family:var(--mono);font-size:17px}
+.kv span{font-size:12px;color:var(--muted)}
+kbd{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sunken)}
+.foot a{color:var(--accent)}
+@media (max-width:720px){.kv{grid-template-columns:1fr}.scen .right{margin-left:0;width:100%}.demo{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -174,7 +215,7 @@ tr.new td{background:var(--accent-soft)}
   <header class="top">
     <div class="brand">
       <div class="mark">M</div>
-      <div><h1>MEMOIR Console</h1><p>Predict · Failover · Diagnose · Remember — cluster <span class="mono">kl-cloud02-demo</span></p></div>
+      <div><h1>MEMOIR Console<span class="tagsim">Simulated telemetry</span></h1><p>Predict · Failover · Diagnose · Remember — cluster <span class="mono">kl-cloud02-demo</span></p><div class="sub2">KL University · Capstone use case CLOUD-02 · Team 99</div></div>
     </div>
     <div class="ctrls">
       <div class="seg" role="group" aria-label="Infrastructure setup">
@@ -182,11 +223,24 @@ tr.new td{background:var(--accent-soft)}
         <button id="m-nobackup" data-act="mode" data-v="nobackup" aria-pressed="false">No spare node</button>
       </div>
       <label class="sw"><input type="checkbox" id="auto" checked> Auto-failover</label>
+      <div class="seg sp" role="group" aria-label="Simulation speed">
+        <button data-act="speed" data-v="1" aria-pressed="true" title="1 simulated minute every 0.8 s">1×</button>
+        <button data-act="speed" data-v="2" aria-pressed="false">2×</button>
+        <button data-act="speed" data-v="4" aria-pressed="false">4×</button>
+      </div>
       <span class="clock" id="clock">T+000 min</span>
       <button class="btn" id="pause" data-act="pause">Pause</button>
       <button class="btn" data-act="reset">Reset</button>
+      <button class="btn" data-act="theme" id="themebtn" title="Switch light / dark / system theme" aria-label="Theme: system">Theme: auto</button>
+      <a class="btn" href="https://github.com/hariprabhu80183/memoir-agentops" target="_blank" rel="noopener" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
     </div>
   </header>
+
+  <div class="demo" id="demo" hidden role="status" aria-live="polite">
+    <span class="no" id="demono">Demo 1/9</span>
+    <div style="flex:1;min-width:0"><p id="demotxt"></p><div class="pr"><i id="demopr" style="width:0%"></i></div></div>
+    <button class="btn" data-act="demostop">Stop demo</button>
+  </div>
 
   <section class="sum" id="sum"></section>
 
@@ -197,6 +251,10 @@ tr.new td{background:var(--accent-soft)}
     <button data-act="inject" data-v="diskfill">Disk filling · node-2</button>
     <button data-act="inject" data-v="spike">Traffic spike · app tier</button>
     <button data-act="inject" data-v="nodefail">Node crash · node-5</button>
+    <span class="right">
+      <button class="btn primary" data-act="demo" id="demobtn" title="Shortcut: D">▶ Guided demo</button>
+      <button class="btn" data-act="about" title="Shortcut: ?">How it works</button>
+    </span>
   </div></section>
 
   <div class="g2">
@@ -227,7 +285,7 @@ tr.new td{background:var(--accent-soft)}
 
   <div class="g2b">
     <section class="panel">
-      <div class="ph"><h2>Incident memory store</h2><span class="hint">Verified fixes only · sample records + live</span></div>
+      <div class="ph"><h2>Incident memory store</h2><span class="hint">Verified fixes and fixes to avoid · sample records + live</span></div>
       <div class="pb tw" id="memory"></div>
     </section>
     <section class="panel">
@@ -236,8 +294,28 @@ tr.new td{background:var(--accent-soft)}
     </section>
   </div>
 
-  <p class="foot">Prototype on simulated telemetry (1 tick = 1 simulated minute). Full build reads Prometheus + node_exporter + NVIDIA DCGM, forecasts with Prophet/XGBoost, acts through StackStorm, and stores memory in PostgreSQL + pgvector. With/without-memory figures in this demo are illustrative; real numbers come from the 60-run experiment.</p>
+  <p class="foot">Prototype on simulated telemetry (1 tick = 1 simulated minute). Full build reads Prometheus + node_exporter + NVIDIA DCGM, forecasts with Prophet/XGBoost, acts through StackStorm, and stores memory in PostgreSQL + pgvector. With/without-memory figures in this demo are illustrative; real numbers come from the 60-run experiment.<br>MEMOIR Console v0.2 · KL University capstone, Team 99 · <a href="https://github.com/hariprabhu80183/memoir-agentops" target="_blank" rel="noopener">Source on GitHub</a> · Shortcuts: <kbd>Space</kbd> pause, <kbd>D</kbd> demo, <kbd>?</kbd> help</p>
 </div>
+
+<dialog id="about" aria-labelledby="about-t">
+  <div class="dlg-h"><h2 id="about-t">How MEMOIR works</h2><button class="btn" data-act="aboutclose">Close</button></div>
+  <div class="dlg-b">
+    <h3>The loop</h3>
+    <div class="flow"><span>Telemetry</span><b>→</b><span>Forecast</span><b>→</b><span>Failover readiness</span><b>→</b><span>Drain or survival plan</span><b>→</b><span>Agent + memory recall</span><b>→</b><span>Safety gate</span><b>→</b><span>Verify</span><b>→</b><span>Learn</span></div>
+    <h3>1 · Time to limit</h3>
+    <div class="eq">ETA = (L − x) / s</div>
+    <p>x is the current value, L the limit (CPU 95%, memory 92%, disk 90%, temperature 90 °C) and s the least-squares slope over the last 20 minutes. A series is stable if s ≤ 0.12 per minute. MEMOIR warns at ETA ≤ 60 min and acts at ETA ≤ 25 min.</p>
+    <h3>2 · Failover readiness</h3>
+    <div class="eq">r = min(free CPU / needed CPU, free memory / needed memory)</div>
+    <p>Free capacity is counted on the other active nodes up to an 85% ceiling. <b>Yes</b> (r ≥ 1): the node is drained before its limit. <b>Partial</b> (0.5 ≤ r &lt; 1) or <b>No</b> (r &lt; 0.5): MEMOIR shows a survival plan that sheds non-critical load and keeps checkout and login up.</p>
+    <h3>3 · Diagnosis with verified memory</h3>
+    <p>The agent recalls similar past incidents by vector similarity. Each stored fix carries its outcome, verified or failed · avoid, so a fix that failed is not suggested again. No change runs until a person approves it at the safety gate; after health checks pass, the incident is written back to memory.</p>
+    <h3>Results from 180 seeded simulation runs (v0.1)</h3>
+    <div class="kv"><div><b>30/30</b><span>runs drained before the limit with a spare node</span></div><div><b>18–24 min</b><span>median margin left at drain</span></div><div><b>78–98 min</b><span>median delay of the limit by the survival plan, no spare node</span></div></div>
+    <h3>What is simulated</h3>
+    <p>All telemetry here is simulated (1 tick = 1 simulated minute). The diagnosis text, recalled incidents and with/without-memory figures are scripted to show the workflow; they are not LLM output. The full build reads Prometheus, node_exporter and NVIDIA DCGM, acts through StackStorm and stores memory in PostgreSQL + pgvector; the paired 60-incident memory experiment runs in Semester VIII.</p>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -245,7 +323,7 @@ const LIM={cpu:95,mem:92,disk:90,temp:90};
 const LBL={cpu:'CPU',mem:'Memory',disk:'Disk',temp:'Temp'};
 const KEYS=['cpu','mem','disk','temp'];
 const $=id=>document.getElementById(id);
-let S,timer=null,paused=false;
+let S,timer=null,paused=false,speed=1,D=null;
 
 const PLAY={
  memleak:{title:'Memory leak on checkout-svc',nodes:['node-3'],metric:'mem',type:'Memory leak',
@@ -540,10 +618,63 @@ document.addEventListener('click',e=>{
  if(a==='plan')applyPlan(+v);
  if(a==='mode'){init(v);render()}
  if(a==='reset'){init(S.mode);render()}
- if(a==='pause'){paused=!paused;b.textContent=paused?'Resume':'Pause'}
+ if(a==='pause')setPaused(!paused);
 });
-init('backup');render();
-timer=setInterval(()=>{if(!paused&&!document.hidden)tick()},800);
+/* ---------- v0.2: speed, guided demo, theme, help, keys ---------- */
+function startTimer(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(!paused&&!document.hidden){tick();demoStep()}},800/speed)}
+function setSpeed(v){speed=v;document.querySelectorAll('[data-act="speed"]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)));startTimer()}
+function setPaused(v){paused=v;$('pause').textContent=paused?'Resume':'Pause'}
+const DEMO=[
+ 'A cluster with a spare node. Every minute MEMOIR checks whether each node’s load could move to the others.',
+ 'A memory leak starts on node-3. The forecaster fits a 20-minute trend and estimates the minutes left to the 92% limit.',
+ 'Early warning: under 60 minutes to the limit. The agent opens an incident and recalls similar past fixes from memory.',
+ 'Under 25 minutes and readiness is Yes, so node-3 is drained before its limit. Users see no outage.',
+ 'The diagnosis waits at the safety gate. Here a person approves the rollback; only then does anything change.',
+ 'Recovery verified by health checks. The incident is written to memory as a verified fix.',
+ 'Now a cluster with no spare node. The GPU on node-4 starts to overheat.',
+ 'Readiness is not Yes: moving node-4’s load would overload the others, so MEMOIR shows a survival plan instead.',
+ 'Each survival step buys time while critical services stay up. The fix is approved at the gate and recovery is verified. Demo complete.'];
+function demoShow(){if(!D){$('demo').hidden=true;$('demobtn').textContent='▶ Guided demo';return}
+ $('demo').hidden=false;$('demobtn').textContent='■ Stop demo';$('demono').textContent=`Demo ${D.ph+1}/${DEMO.length}`;$('demotxt').textContent=DEMO[D.ph];$('demopr').style.width=((D.ph+1)/DEMO.length*100)+'%'}
+function demoGo(ph){D.ph=ph;D.t=S.t;demoShow()}
+function demoStart(){setPaused(false);init('backup');render();D={ph:0,t:S.t,done:false};if(speed<2)setSpeed(2);demoShow()}
+function demoStop(){D=null;demoShow()}
+function demoStep(){
+ if(!D||D.done)return;const I=S.inc,since=S.t-D.t;
+ switch(D.ph){
+  case 0: if(since>=4){inject('memleak');demoGo(1)}break;
+  case 1: if(nd('node-3').warned.mem)demoGo(2);break;
+  case 2: if(nd('node-3').state==='drained')demoGo(3);break;
+  case 3: if(since>=3&&I&&I.status==='awaiting')demoGo(4);break;
+  case 4: if(since>=3&&I&&I.status==='awaiting')approve();if(I&&I.status==='verified')demoGo(5);break;
+  case 5: if(since>=5){init('nobackup');render();demoGo(6);D.inj=false}break;
+  case 6: if(!D.inj&&since>=3){inject('overheat');D.inj=true}if(D.inj&&S.plan&&S.plan.node==='node-4')demoGo(7);break;
+  case 7: if(since===3)applyPlan(0);if(since===5)applyPlan(1);if(since>=7&&S.plan&&S.plan.opts[2]&&!S.applied[2])applyPlan(2);if(since>=8){D.ph8=0;demoGo(8)}break;
+  case 8: if(I&&I.status==='awaiting'&&since>=2)approve();if(I&&I.status==='verified'){D.done=true;setSpeed(1);demoShow()}break;
+ }
+}
+const THEMES=['auto','light','dark'];let theme='auto';
+function setTheme(t){theme=t;const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);$('themebtn').textContent='Theme: '+t;$('themebtn').setAttribute('aria-label','Theme: '+t);try{localStorage.setItem('memoir-theme',t)}catch(e){}}
+try{const t=localStorage.getItem('memoir-theme');if(THEMES.includes(t))theme=t}catch(e){}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==='speed')setSpeed(+v);
+ if(a==='demo'){D?demoStop():demoStart()}
+ if(a==='demostop')demoStop();
+ if(a==='theme')setTheme(THEMES[(THEMES.indexOf(theme)+1)%3]);
+ if(a==='about')$('about').showModal();
+ if(a==='aboutclose')$('about').close();
+ if((a==='inject'||a==='mode'||a==='reset')&&D&&b.closest('.ctrls,.scen'))demoStop();
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();setPaused(!paused)}
+ else if(e.key==='d'||e.key==='D'){D?demoStop():demoStart()}
+ else if(e.key==='?'){$('about').open?$('about').close():$('about').showModal()}
+});
+$('about').addEventListener('click',e=>{if(e.target===$('about'))$('about').close()});
+setTheme(theme);
+init('backup');render();startTimer();
 })();
 </script>
 
