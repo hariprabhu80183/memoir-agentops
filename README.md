@@ -32,7 +32,9 @@ docs/figures/                 Architecture, data model, lifecycle and readiness 
 
 ## Run the console
 
-Open `console/index.html` in any modern browser. Choose "Has spare node" or "No spare node", then press an "Inject failure" button. One simulated minute passes every 0.8 seconds.
+Live demo: https://hariprabhu80183.github.io/memoir-agentops/ (GitHub Pages, served from `main`).
+
+Or open `console/index.html` in any modern browser. Choose "Has spare node" or "No spare node", then press an "Inject failure" button. One simulated minute passes every 0.8 seconds.
 
 ## Reproduce the simulation results
 
